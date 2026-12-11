@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Albums ARWORLD" />
+    <title>Albums - ARWORLD</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000000;
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .custom-title {
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-shadow: 0 0 10px #84009C;
+            font-size: 3.5rem;
+        }
+        
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 2rem;
+            color: #ffffff;
+            border-left: 4px solid #84009C;
+            padding-left: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .navbar.bg-custom {
+            background-color: #220029 !important;
+            border-bottom: 3px solid #84009C;
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            color: #ffffff !important;
+            text-shadow: 0 0 10px #84009C;
+        }
+        
+        .navbar-brand:hover {
+            color: #84009C !important;
+            transition: 0.3s;
+        }
+        
+        .text-violet {
+            color: #84009C !important;
+        }
+        
+        .nav-links-container {
+            display: flex;
+            align-items: center;
+            margin-left: 30px;
+        }
+        
+        .nav-links-container ul {
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        
+        .nav-links-container ul li a {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 5px 0;
+            position: relative;
+            transition: 0.3s;
+        }
+        
+        .nav-links-container ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #84009C;
+            transition: width 0.3s;
+        }
+        
+        .nav-links-container ul li a:hover::after,
+        .nav-links-container ul li a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links-container ul li a.active {
+            color: #84009C;
+        }
+        
+        .nav-links-container ul li a:hover {
+            color: #84009C;
+        }
+        
+        .search-custom {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid #84009C;
+            color: white;
+            border-radius: 0;
+        }
+        
+        .search-custom:focus {
+            background: rgba(255,255,255,0.15);
+            border-color: #A700C4;
+            box-shadow: 0 0 10px rgba(132,0,156,0.3);
+            color: white;
+        }
+        
+        .btn-outline-violet {
+            border-color: #84009C;
+            color: #84009C;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-violet:hover {
+            background: #84009C;
+            border-color: #84009C;
+            color: white;
+            box-shadow: 0 0 15px #84009C;
+        }
+        
+        .btn-primary {
+            background: #84009C;
+            border: none;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #A700C4;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #84009C;
+        }
+        
+        .card-custom {
+            background: rgba(34, 0, 41, 0.3);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(132, 0, 156, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(132, 0, 156, 0.3);
+            border-color: #84009C;
+        }
+        
+        .album-img {
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+        }
+        
+        .album-img svg, .album-img img {
+            transition: transform 0.5s;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .card-custom:hover .album-img svg,
+        .card-custom:hover .album-img img {
+            transform: scale(1.1);
+        }
+        
+        .album-year-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #84009C;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 0 0 15px rgba(132,0,156,0.5);
+        }
+        
+        .album-type {
+            display: inline-block;
+            background: rgba(132, 0, 156, 0.2);
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            border: 1px solid rgba(132, 0, 156, 0.3);
+            margin-bottom: 10px;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            margin-bottom: 5px;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+        
+        .artist-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            color: #84009C;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .album-info {
+            margin: 15px 0;
+            padding: 10px 0;
+            border-top: 1px solid rgba(132, 0, 156, 0.2);
+            border-bottom: 1px solid rgba(132, 0, 156, 0.2);
+        }
+        
+        .album-info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.8);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+        
+        .album-info-item i {
+            color: #84009C;
+            width: 20px;
+        }
+        
+        .album-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.5rem;
+            color: #84009C;
+            display: block;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+        }
+        
+        footer {
+            background: rgba(34, 0, 41, 0.3);
+            border-top: 1px solid rgba(132, 0, 156, 0.3);
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        footer h5 {
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+        
+        footer a {
+            color: #84009C;
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            transition: 0.3s;
+        }
+        
+        footer a:hover {
+            color: #A700C4;
+            text-decoration: underline;
+        }
+        
+        footer hr {
+            border-color: rgba(132, 0, 156, 0.3);
+        }
+        
+        .album-hero {
+            padding: 60px 0 20px;
+            text-align: center;
+        }
+        
+        .year-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .year-filter {
+            background: rgba(34, 0, 41, 0.5);
+            border: 1px solid rgba(132, 0, 156, 0.3);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-family: 'Oswald', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .year-filter:hover,
+        .year-filter.active {
+            background: #84009C;
+            border-color: #84009C;
+            box-shadow: 0 0 15px #84009C;
+        }
+        
+        .album-grid {
+            transition: opacity 0.3s ease;
+        }
+        
+        .album-grid.fade {
+            opacity: 0;
+        }
+        
+        @media (max-width: 992px) {
+            .nav-links-container {
+                margin-left: 15px;
+            }
+            
+            .nav-links-container ul {
+                gap: 10px;
+            }
+            
+            .nav-links-container ul li a {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .custom-title {
+                font-size: 2.5rem;
+            }
+            
+            .navbar .container {
+                flex-wrap: wrap;
+            }
+            
+            .nav-links-container {
+                order: 3;
+                margin-left: 0;
+                margin-top: 15px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .year-filters {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+        <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center" id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (dark)">
+            <i class="fas fa-moon" style="color: #84009C;"></i>
+            <span class="visually-hidden">Toggle theme</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text" style="background: #220029; border: 1px solid #84009C;">
+            <li>
+                <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" style="color: white;">
+                    <i class="fas fa-sun me-2" style="color: #84009C;"></i>
+                    Light
+                </button>
+            </li>
+            <li>
+                <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="dark" style="color: white;">
+                    <i class="fas fa-moon me-2" style="color: #84009C;"></i>
+                    Dark
+                </button>
+            </li>
+        </ul>
+    </div>
+    <header>
+        <div class="navbar navbar-dark bg-custom shadow-sm">
+            <div class="container">
+                <a href="index.html" class="navbar-brand d-flex align-items-center">
+                    <i class="fas fa-microphone-alt me-2" style="color: #84009C;"></i>
+                    <strong>AR<span class="text-violet">WORLD</span></strong>
+                </a>
+                
+                <div class="nav-links-container">
+                    <ul>
+                        <li><a href="accueil.html">Accueil</a></li>
+                        <li><a href="page2.html">Actus</a></li>
+                        <li><a href="Album.html" class="active">Albums</a></li>
+                        <li><a href="artistes.html">Artistes</a></li>
+                        <li><a href="concert.html">Concerts</a></li>
+                    </ul>
+                </div>
+                
+                <form class="d-flex ms-auto" role="search" style="width: 300px;">
+                    <input class="form-control search-custom me-2" type="search" placeholder="RECHERCHER..." aria-label="Search">
+                    <button class="btn btn-outline-violet" type="submit"><i class="fas fa-search"></i></button>
+                </form>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </div>
+        <div class="collapse text-bg-dark" id="navbarHeader" style="background: #220029 !important;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-8 col-md-7 py-4">
+                        <h4 class="text-violet">ARWORLD</h4>
+                        <p class="text-white-50">L'actualité rap 24h/24, 7j/7. Les dernières infos, sorties et exclusivités.</p>
+                    </div>
+                    <div class="col-sm-4 offset-md-1 py-4">
+                        <h4>Navigation</h4>
+                        <ul class="list-unstyled">
+                            <li><a href="index.html" class="nav-custom-link"><i class="fas fa-home me-2" style="color: #84009C;"></i>ACCUEIL</a></li>
+                            <li><a href="actus.html" class="nav-custom-link"><i class="fas fa-newspaper me-2" style="color: #84009C;"></i>ACTU</a></li>
+                            <li><a href="albums.html" class="nav-custom-link active"><i class="fas fa-compact-disc me-2" style="color: #84009C;"></i>ALBUMS</a></li>
+                            <li><a href="artistes.html" class="nav-custom-link"><i class="fas fa-users me-2" style="color: #84009C;"></i>ARTISTES</a></li>
+                            <li><a href="concerts.html" class="nav-custom-link"><i class="fas fa-ticket-alt me-2" style="color: #84009C;"></i>CONCERTS</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="album-hero">
+            <div class="container">
+                <span class="badge-rap mb-3"><i class="fas fa-compact-disc me-2"></i>SORTIES RÉCENTES</span>
+                <h1 class="custom-title">ALBUMS 2025-2026</h1>
+                <p class="lead text-white-50">Les dernières sorties à ne pas manquer</p>
+            </div>
+        </section>
+        <div class="container">
+            <div class="year-filters">
+                <span class="year-filter active" data-year="all">TOUS</span>
+                <span class="year-filter" data-year="2026">2026</span>
+                <span class="year-filter" data-year="2025">2025</span>
+            </div>
+        </div>
+        <div class="album py-4">
+            <div class="container">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4" id="album-grid">
+                    <div class="col album-card" data-year="2026" data-date="2026-03-15">
+                        <div class="card card-custom shadow">
+                            <div class="album-img">
+                                <span class="album-year-badge">2026</span>
+                                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                    <rect width="100%" height="100%" fill="#220029"></rect>
+                                    <text x="50%" y="50%" fill="#84009C" dy=".3em" text-anchor="middle" font-family="Bebas Neue" font-size="40">SCH</text>
+                                </svg>
+                            </div>
+                            <div class="card-body">
+                                <span class="album-type"><i class="fas fa-microphone-alt me-1"></i>ALBUM</span>
+                                <h3 class="card-title">JVLIVS III</h3>
+                                <div class="artist-name">SCH</div>
+                                
+                                <div class="album-info">
+                                    <div class="album-info-item">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span>Sortie : 15 Mars 2026</span>
+                                    </div>
+                                    <div class="album-info-item">
+                                        <i class="fas fa-music"></i>
+                                        <span>18 titres - 52 min</span>
+                                    </div>
+                                    <div class="album-info-item">
+                                        <i class="fas fa-star"></i>
+                                        <span>Featured : Naps, Kofs</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="album-stats">
+                                    <div class="stat">
+                                        <span class="stat-number">4.8</span>
+                                        <span class="stat-label">NOTE</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">150K</span>
+                                        <span class="stat-label">VENTES</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">#1</span>
+                                        <span class="stat-label">TOP</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col album-card" data-year="2026" data-date="2026-04-22">
+                        <div class="card card-custom shadow">
+                            <div class="album-img">
+                                <span class="album-year-badge">2026</span>
+                                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                    <rect width="100%" height="100%" fill="#220029"></rect>
+                                    <text x="50%" y="50%" fill="#84009C" dy=".3em" text-anchor="middle" font-family="Bebas Neue" font-size="40">NINHO</text>
+                                </svg>
+                            </div>
+                            <div class="card-body">
+                                <span class="album-type"><i class="fas fa-microphone-alt me-1"></i>ALBUM</span>
+                                <h3 class="card-title">JEFE</h3>
+                                <div class="artist-name">NINHO</div>
+                                
+                                <div class="album-info">
+                                    <div class="album-info-item">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span>Sortie : 22 Avril 2026</span>
+                                    </div>
+                                    <div class="album-info-item">
+                                        <i class="fas fa-music"></i>
+                                        <span>16 titres - 48 min</span>
+                                    </div>
+                                    <div class="album-info-item">
+                                        <i class="fas fa-star"></i>
+                                        <span>Featured : Niska, Leto</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="album-stats">
+                                    <div class="stat">
+                                        <span class="stat-number">4.9</span>
+                                        <span class="stat-label">NOTE</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">200K</span>
+                                        <span class="stat-label">VENTES</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">#1</span>
+                                        <span class="stat-label">TOP</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col album-card" data-year="2026" data-date="2026-06-05">
+                        <div class="card card-custom shadow">
+                            <div class="album-img">
+                                <span class="album-year-badge">2026</span>
+                                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                    <rect width="100%" height="100%" fill="#220029"></rect>
+                                    <text x="50%" y="50%" fill="#84009C" dy=".3em" text-anchor="middle" font-family="Bebas Neue" font-size="40">GAZO</text>
+                                </svg>
+                            </div>
+                            <div class="card-body">
+                                <span class="album-type"><i class="fas fa-microphone-alt me-1"></i>MIXTAPE</span>
+                                <h3 class="card-title">DRILL FR 4</h3>
+                                <div class="artist-name">GAZO</div>
+                                
+                                <div class="album-info">
+                                    <div class="album-info-item">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span>Sortie : 5 Juin 2026</span>
+                                    </div>
+                                    <div class="album-info-item">
+                                        <i class="fas fa-music"></i>
+                                        <span>20 titres - 60 min</span>
+                                    </div>
+                                    <div class="album-info-item">
+                                        <i class="fas fa-star"></i>
+                                        <span>Featured : Koba LaD, Freeze</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="album-stats">
+                                    <div class="stat">
+                                        <span class="stat-number">4.7</span>
+                                        <span class="stat-label">NOTE</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">180K</span>
+                                        <span class="stat-label">VENTES</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">#2</span>
+                                        <span class="stat-label">TOP</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="col album-card" data-year="2025" data-date="2025-10-10">
+                        <div class="card card-custom shadow">
+                            <div class="album-img">
+                                <span class="album-year-badge">2025</span>
+                                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                    <rect width="100%" height="100%" fill="#220029"></rect>
+                                    <text x="50%" y="50%" fill="#84009C" dy=".3em" text-anchor="middle" font-family="Bebas Neue" font-size="40">PLK</text>
+                                </svg>
+                            </div>
+                            <div class="card-body">
+                                <span class="album-type"><i class="fas fa-microphone-alt me-1"></i>ALBUM</span>
+                                <h3 class="card-title">DIAMANT</h3>
+                                <div class="artist-name">PLK</div>
+                                
+                                <div class="album-info">
+                                    <div class="album-info-item">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span>Sortie : 10 Octobre 2025</span>
+                                    </div>
+                                    <div class="album-info-item">
+                                        <i class="fas fa-music"></i>
+                                        <span>17 titres - 54 min</span>
+                                    </div>
+                                    <div class="album-info-item">
+                                        <i class="fas fa-star"></i>
+                                        <span>Featured : Hamza, Damso</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="album-stats">
+                                    <div class="stat">
+                                        <span class="stat-number">4.9</span>
+                                        <span class="stat-label">NOTE</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">220K</span>
+                                        <span class="stat-label">VENTES</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">#1</span>
+                                        <span class="stat-label">TOP</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                    <div class="col album-card" data-year="2025" data-date="2025-12-18">
+                        <div class="card card-custom shadow">
+                            <div class="album-img">
+                                <span class="album-year-badge">2025</span>
+
+                                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                    <rect width="100%" height="100%" fill="#220029"></rect>
+                                    <text x="50%" y="50%" fill="#84009C" dy=".3em" text-anchor="middle" font-family="Bebas Neue" font-size="40">JUL</text>
+                                </svg>
+                            </div>
+                            <div class="card-body">
+                                <span class="album-type"><i class="fas fa-microphone-alt me-1"></i>COMPILATION</span>
+                                <h3 class="card-title">13'ORGANISÉ 2</h3>
+                                <div class="artist-name">JUL & L'ÉQUIPE</div>
+                                
+                                <div class="album-info">
+                                    <div class="album-info-item">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span>Sortie : 18 Décembre 2025</span>
+                                    </div>
+                                    <div class="album-info-item">
+                                        <i class="fas fa-music"></i>
+                                        <span>25 titres - 80 min</span>
+                                    </div>
+                                    <div class="album-info-item">
+                                        <i class="fas fa-star"></i>
+                                        <span>35 artistes</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="album-stats">
+                                    <div class="stat">
+                                        <span class="stat-number">4.6</span>
+                                        <span class="stat-label">NOTE</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">300K</span>
+                                        <span class="stat-label">VENTES</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">#1</span>
+                                        <span class="stat-label">TOP</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col album-card" data-year="2025" data-date="2025-09-03">
+                        <div class="card card-custom shadow">
+                            <div class="album-img">
+                                <span class="album-year-badge">2025</span>
+                                <!-- <img src="images/albums/tiakola-2025.jpg" alt="TIAKOLA - MÉLO 2"> -->
+                                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                    <rect width="100%" height="100%" fill="#220029"></rect>
+                                    <text x="50%" y="50%" fill="#84009C" dy=".3em" text-anchor="middle" font-family="Bebas Neue" font-size="40">TIAKOLA</text>
+                                </svg>
+                            </div>
+                            <div class="card-body">
+                                <span class="album-type"><i class="fas fa-microphone-alt me-1"></i>ALBUM</span>
+                                <h3 class="card-title">MÉLO 2</h3>
+                                <div class="artist-name">TIAKOLA</div>
+                                
+                                <div class="album-info">
+                                    <div class="album-info-item">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span>Sortie : 3 Septembre 2025</span>
+                                    </div>
+                                    <div class="album-info-item">
+                                        <i class="fas fa-music"></i>
+                                        <span>19 titres - 58 min</span>
+                                    </div>
+                                    <div class="album-info-item">
+                                        <i class="fas fa-star"></i>
+                                        <span>Featured : Gazo, Niska</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="album-stats">
+                                    <div class="stat">
+                                        <span class="stat-number">4.8</span>
+                                        <span class="stat-label">NOTE</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">190K</span>
+                                        <span class="stat-label">VENTES</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">#2</span>
+                                        <span class="stat-label">TOP</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-microphone-alt me-2" style="color: #84009C;"></i>AR<span class="text-violet">WORLD</span></h5>
+                    <p class="small text-white-50">L'actualité rap 24h/24, 7j/7. Les dernières infos, sorties et exclusivités.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>ALBUMS</h5>
+                    <p class="small text-white-50">
+                        <i class="fas fa-compact-disc me-2" style="color: #84009C;"></i>Nouveautés 2026<br>
+                        <i class="fas fa-crown me-2" style="color: #84009C;"></i>Meilleures ventes<br>
+                        <i class="fas fa-clock me-2" style="color: #84009C;"></i>Prochaines sorties
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h5>SUIVEZ-NOUS</h5>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-violet btn-sm"><i class="fab fa-facebook-f"></i></button>
+                        <button type="button" class="btn btn-outline-violet btn-sm"><i class="fab fa-instagram"></i></button>
+                        <button type="button" class="btn btn-outline-violet btn-sm"><i class="fab fa-twitter"></i></button>
+                        <button type="button" class="btn btn-outline-violet btn-sm"><i class="fab fa-youtube"></i></button>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center">
+                <p class="float-end mb-1"><a href="#" class="text-violet"><i class="fas fa-arrow-up me-2"></i>HAUT</a></p>
+                <p class="mb-0 text-white-50"><i class="far fa-copyright me-1" style="color: #84009C;"></i> 2024 ARWORLD - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="ARWORLD - L'actualité rap et hip-hop" />
+    <meta name="author" content="ARWORLD" />
+    <title>ARWORLD · Actu Rap</title>
+    <link href="bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+    
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        background-color: #000000;
+        font-family: 'Poppins', sans-serif;
+        color: #ffffff;
+      }
+      
+    
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Bebas Neue', cursive;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      
+      .featurette-heading {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 2.5rem;
+      }
+      
+      .lead {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 300;
+        line-height: 1.8;
+      }
+      
+  *
+      .navbar.bg-dark {
+        background-color: #220029 !important;
+        border-bottom: 3px solid #84009C;
+        padding: 15px 0;
+      }
+      
+      .navbar-brand {
+        font-family: 'Bebas Neue', cursive;
+        font-size: 2.2rem;
+        letter-spacing: 3px;
+        color: #ffffff !important;
+        text-shadow: 0 0 10px #84009C;
+      }
+      
+      .navbar-brand:hover {
+        color: #84009C !important;
+        transition: 0.3s;
+      }
+      
+      .navbar-nav .nav-link {
+        font-family: 'Oswald', sans-serif;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        margin: 0 10px;
+        position: relative;
+        color: #ffffff !important;
+      }
+      
+      .navbar-nav .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #84009C;
+        transition: width 0.3s;
+      }
+      
+      .navbar-nav .nav-link:hover::after {
+        width: 100%;
+      }
+      
+    
+      #myCarousel {
+        margin-top: 76px;
+      }
+      
+      .carousel-item {
+        height: 600px;
+        background: linear-gradient(135deg, #220029, #000000);
+      }
+      
+      .carousel-item img {
+        object-fit: cover;
+        opacity: 0.8;
+      }
+      
+      .carousel-caption {
+        background: linear-gradient(90deg, rgba(34,0,41,0.9) 0%, rgba(132,0,156,0.7) 100%);
+        border-left: 4px solid #84009C;
+        padding: 30px !important;
+        bottom: 50px;
+        text-align: left;
+        max-width: 600px;
+        backdrop-filter: blur(5px);
+      }
+      
+      .carousel-caption h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      }
+      
+      .carousel-caption p {
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+      }
+      
+      .carousel-caption .btn {
+        font-family: 'Oswald', sans-serif;
+        background: #84009C;
+        border: none;
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        transition: all 0.3s;
+      }
+      
+      .carousel-caption .btn:hover {
+        background: #A700C4;
+        transform: scale(1.05);
+        box-shadow: 0 0 20px #84009C;
+      }
+      
+
+      .featurette-divider {
+        margin: 80px 0;
+        border: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #84009C, #A700C4, #84009C, transparent);
+      }
+      
+      .featurette {
+        margin: 80px 0;
+        background: rgba(34, 0, 41, 0.3);
+        border-radius: 15px;
+        padding: 40px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(132, 0, 156, 0.3);
+      }
+      
+      .featurette .col-md-7 {
+        padding-right: 40px;
+      }
+      
+      .featurette-heading {
+        color: #ffffff;
+        margin-bottom: 20px;
+        position: relative;
+        display: inline-block;
+      }
+      
+      .featurette-heading::before {
+        content: '●';
+        color: #84009C;
+        font-size: 2rem;
+        position: absolute;
+        left: -30px;
+        top: -10px;
+      }
+      
+      .featurette-heading .text-body-secondary {
+        color: #84009C !important;
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.8rem;
+        display: block;
+        margin-top: 5px;
+      }
+      
+      .featurette-image {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(132, 0, 156, 0.3);
+        transition: all 0.3s;
+        width: 500px;
+        height: 500px;
+      }
+      
+      .featurette-image:hover {
+        transform: scale(1.02);
+        box-shadow: 0 15px 40px rgba(132, 0, 156, 0.5);
+      }
+      
+      .featurette-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      
+      .featurette-image:hover img {
+        transform: scale(1.1);
+      }
+      
+    
+      .rap-tag {
+        display: inline-block;
+        background: #84009C;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-family: 'Oswald', sans-serif;
+        font-size: 0.9rem;
+        margin-right: 10px;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+      }
+      
+  
+      footer {
+        margin-top: 100px;
+        padding: 40px 0;
+        border-top: 1px solid rgba(132, 0, 156, 0.3);
+      }
+      
+      footer a {
+        color: #84009C;
+        text-decoration: none;
+        font-family: 'Oswald', sans-serif;
+        transition: 0.3s;
+      }
+      
+      footer a:hover {
+        color: #A700C4;
+        text-decoration: underline;
+      }
+      
+      footer p {
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.9rem;
+        color: rgba(255,255,255,0.7);
+      }
+      
+      
+      .new-badge {
+        background: #84009C;
+        color: white;
+        padding: 3px 10px;
+        border-radius: 3px;
+        font-size: 0.8rem;
+        font-family: 'Oswald', sans-serif;
+        margin-left: 10px;
+        animation: pulse 2s infinite;
+      }
+      
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+      }
+      
+    
+      .bd-mode-toggle {
+        z-index: 9999;
+      }
+      
+      .bd-mode-toggle .btn-bd-primary {
+        background: #220029 !important;
+        border: 1px solid #84009C !important;
+      }
+      
+
+      @media (max-width: 768px) {
+        .carousel-caption {
+          max-width: 90%;
+          left: 5%;
+          right: 5%;
+        }
+        
+        .carousel-caption h1 {
+          font-size: 2rem;
+        }
+        
+        .featurette {
+          padding: 20px;
+        }
+        
+        .featurette .col-md-7 {
+          padding-right: 0;
+          margin-bottom: 30px;
+        }
+        
+        .featurette-heading::before {
+          left: -15px;
+        }
+        
+        .featurette-image {
+          width: 100%;
+          height: 300px;
+        }
+      }
+      
+      .stats {
+        display: flex;
+        gap: 20px;
+        margin: 20px 0;
+      }
+      
+      .stat-item {
+        text-align: center;
+      }
+      
+      .stat-number {
+        font-family: 'Bebas Neue', cursive;
+        font-size: 2rem;
+        color: #84009C;
+        display: block;
+      }
+      
+      .stat-label {
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.8rem;
+        color: rgba(255,255,255,0.7);
+      }
+    </style>
+  </head>
+  <body>
+    <header data-bs-theme="dark">
+      <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#"><i class="fas fa-microphone-alt me-2" style="color: #84009C;"></i>ARWORLD</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav me-auto mb-2 mb-md-0">
+              <li class="nav-item"><a class="nav-link active" href="accueil.html">Accueil</a></li>
+              <li class="nav-item"><a class="nav-link" href="page2.html">Actus</a></li>
+              <li class="nav-item"><a class="nav-link" href="Album.html">Albums</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Artistes</a></li>
+              <li class="nav-item"><a class="nav-link" href="concert.html">Concerts</a></li>
+            </ul>
+            <form class="d-flex" role="search">
+              <input class="form-control me-2" type="search" placeholder="Rechercher..." aria-label="Search" style="background: rgba(255,255,255,0.1); border: 1px solid #84009C; color: white;">
+              <button class="btn btn-outline-success" type="submit" style="border-color: #84009C; color: #84009C;"><i class="fas fa-search"></i></button>
+            </form>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div id="myCarousel" class="carousel slide mb-6" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="C:\Users\daryl\Documents\SITEC\imgg\bann.png" class="d-block w-100" alt="Actu rap">
+           
+                </div>
+                <p><a class="btn btn-lg btn-primary" href="#"><i class="fas fa-play me-2"></i>Découvrir</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="d-block w-100" style="height: 100%; background: linear-gradient(135deg, #220029, #000000);"></div>
+            <div class="container">
+              <div class="carousel-caption text-end">
+                <span class="rap-tag"><i class="fas fa-star me-2"></i>NOUVEAUTÉ</span>
+                <h1>Les sorties de la semaine</h1>
+                <p>Découvre les albums et singles qui font l'actualité. Des exclusivités, des freestyles et des collaborations inédites.</p>
+                <p><a class="btn btn-lg btn-primary" href="#"><i class="fas fa-headphones me-2"></i>Écouter</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+      <div class="container marketing">
+        <hr class="featurette-divider" />
+        <div class="row featurette">
+          <div class="col-md-7">
+            <h2 class="featurette-heading fw-normal lh-1">
+              L'actualité rap<br />
+              <span class="text-body-secondary">Apporter par notre expert Daryl.</span>
+            </h2>
+            <p class="lead">
+           Le retour de "RENTRE DANS LE CERCLE" ? Le rappeur et créateur de l'emission, Fianso, annonce un potentiel retour de celle ci sur nos télévisions.
+           Fitna entre AMK et Aya ? Le rappeur AMK connu pour avoir participé à l'émission nouvelle école clash ouvertement Aya Nakamura, Tiakola et d'autres sur son dernier freestyle.
+            </p>
+          </div>
+          <div class="col-md-5">
+            <div class="featurette-image img-fluid mx-auto">
+              <img src="C:\Users\daryl\Documents\SITEC\imgg\rap-musique.jpg" alt="Rap musique">
+            </div>
+          </div>
+        </div>
+        <hr class="featurette-divider" />
+        <div class="row featurette">
+          <div class="col-md-7 order-md-2">
+            <h2 class="featurette-heading fw-normal lh-1">
+              Kendrick Lamar, le puit à Grammmy<br />
+            </h2>
+            <p class="lead">
+             Les GRAMMY'S AWARDS 2026 se sont déroulé récemment et comme l'année dernière K-DOT à tout raffler dans la catégorie rap en remportant pas moins de 5 Grammy's
+            <p><a class="btn btn-primary" href="https://www.grammy.com/artists/kendrick-lamar/17949" style="background: #84009C; border: none;"><i class="fas fa-arrow-right me-2"></i>Voir l'article</a></p>
+          </div>
+          <div class="col-md-5 order-md-1">
+            <div class="featurette-image img-fluid mx-auto">
+              <img src="C:\Users\daryl\Documents\SITEC\imgg\ken.jpg" alt="Ken">
+            </div>
+          </div>
+        </div>
+        <hr class="featurette-divider" />
+        <div class="row featurette">
+          <div class="col-md-7">
+            <h2 class="featurette-heading fw-normal lh-1">
+              La danse au cœur<br />
+              <span class="text-body-secondary">du mouvement hip-hop.</span>
+            </h2>
+            <p class="lead">
+              Le hip-hop, c'est aussi une culture de la danse. Découvre les battles, les crews et les chorégraphies qui font vibrer la scène urbaine. Des exclusivités sur les plus grands événements et des tutoriels pour maîtriser les pas qui font le buzz.
+            </p>
+            <p><a class="btn btn-primary" href="https://youtu.be/NYUkIJ-wcCs?si=PMGKNFbRpI2D1lxu" style="background: #84009C; border: none;"><i class="fas fa-arrow-right me-2"></i>Voir les vidéos</a></p>
+          </div>
+          <div class="col-md-5">
+            <div class="featurette-image img-fluid mx-auto">
+              <img src="C:\Users\daryl\Documents\SITEC\imgg\danse.jpg" alt="Danse hip-hop">
+            </div>
+          </div>
+        </div>
+        <hr class="featurette-divider" />
+      </div>
+      <footer class="container">
+        <p class="float-end"><a href="#"><i class="fas fa-arrow-up me-2"></i>Haut de page</a></p>
+        <p>
+          <i class="fas fa-copyright me-1" style="color: #84009C;"></i> 2026 DWK, Inc. · 
+          <a href="#">Confidentialité</a> · 
+          <a href="#">Conditions</a> · 
+          <a href="#"><i class="fab fa-instagram ms-2 me-1"></i></a>
+          <a href="#"><i class="fab fa-twitter me-1"></i></a>
+          <a href="#"><i class="fab fa-youtube me-1"></i></a>
+        </p>
+      </footer>
+    </main>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="check2" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path></symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path></symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path></symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path></symbol>
+    </svg>
+
+    <script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
